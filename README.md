@@ -1,3 +1,9 @@
-# Diabetes Vertex Portal
+# diabetes-vertex-portal
 
-FastAPI web portal that calls a prediction service.
+FastAPI web portal for diabetes prediction.
+
+## Run locally
+```bash
+uvicorn app.main:app --reload --port 8000
+
+
