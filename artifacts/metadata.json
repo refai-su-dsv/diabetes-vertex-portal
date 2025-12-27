@@ -1,0 +1,15 @@
+{
+  "features": [
+    "Pregnancies",
+    "Glucose",
+    "BloodPressure",
+    "SkinThickness",
+    "Insulin",
+    "BMI",
+    "DiabetesPedigreeFunction",
+    "Age"
+  ],
+  "target": "Outcome",
+  "threshold": 0.5,
+  "notes": "Zeros treated as missing for Glucose, BloodPressure, SkinThickness, Insulin, BMI"
+}

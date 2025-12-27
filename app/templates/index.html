@@ -1,0 +1,108 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Diabetes Prediction (Local)</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 780px; margin: 40px auto; padding: 0 16px; }
+    h2 { margin-bottom: 8px; }
+    .note { color: #555; margin-bottom: 18px; }
+    .card { border: 1px solid #ddd; border-radius: 10px; padding: 16px; }
+    label { display:block; margin-top: 10px; font-weight: 600; }
+    input { width: 100%; padding: 10px; margin-top: 6px; border: 1px solid #ccc; border-radius: 8px; }
+    button { margin-top: 16px; padding: 10px 14px; border: 0; border-radius: 8px; cursor: pointer; }
+    pre { background: #f7f7f7; padding: 12px; border-radius: 8px; overflow:auto; }
+    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    @media (max-width: 640px) { .row { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <h2>Diabetes Prediction</h2>
+  <div class="note">Runs locally on your laptop using FastAPI + model.joblib.</div>
+
+  <div class="card">
+    <form id="predictForm">
+      <div class="row">
+        <div>
+          <label>Pregnancies</label>
+          <input name="Pregnancies" type="number" step="1" value="2" min="0" />
+        </div>
+        <div>
+          <label>Glucose</label>
+          <input name="Glucose" type="number" step="1" value="120" min="0" />
+        </div>
+      </div>
+
+      <div class="row">
+        <div>
+          <label>BloodPressure</label>
+          <input name="BloodPressure" type="number" step="1" value="70" min="0" />
+        </div>
+        <div>
+          <label>SkinThickness</label>
+          <input name="SkinThickness" type="number" step="1" value="20" min="0" />
+        </div>
+      </div>
+
+      <div class="row">
+        <div>
+          <label>Insulin</label>
+          <input name="Insulin" type="number" step="1" value="80" min="0" />
+        </div>
+        <div>
+          <label>BMI</label>
+          <input name="BMI" type="number" step="0.1" value="28.0" min="0" />
+        </div>
+      </div>
+
+      <div class="row">
+        <div>
+          <label>DiabetesPedigreeFunction</label>
+          <input name="DiabetesPedigreeFunction" type="number" step="0.01" value="0.50" min="0" />
+        </div>
+        <div>
+          <label>Age</label>
+          <input name="Age" type="number" step="1" value="33" min="0" />
+        </div>
+      </div>
+
+      <button type="submit">Predict</button>
+    </form>
+
+    <h3>Result</h3>
+    <pre id="output">Submit the form to get prediction…</pre>
+  </div>
+
+<script>
+  const form = document.getElementById("predictForm");
+  const out = document.getElementById("output");
+
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+
+    // Read form values
+    const fd = new FormData(form);
+    const instance = {};
+    for (const [k, v] of fd.entries()) instance[k] = Number(v);
+
+    const payload = { instances: [instance] };
+
+    out.textContent = "Predicting...";
+
+    try {
+      const res = await fetch("/predict", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload)
+      });
+
+      const data = await res.json();
+      out.textContent = JSON.stringify(data, null, 2);
+    } catch (err) {
+      out.textContent = "Error: " + err;
+    }
+  });
+</script>
+</body>
+</html>
